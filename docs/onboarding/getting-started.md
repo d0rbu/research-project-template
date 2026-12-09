@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), version 0.8.22 or newer.
+- Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), version 0.13.13 or newer.
 - Python 3.13, which `uv` installs automatically when needed using `.python-version`.
 
 The development environment includes `just` via the `rust-just` distribution. Run it
