@@ -8,7 +8,7 @@ in [`.pre-commit-config.yaml`](../../.pre-commit-config.yaml), shortcuts in the
 
 ## Package Management
 
-Use `uv` 0.8.22 or newer. `.python-version` selects Python 3.13; `requires-python`
+Use `uv` 0.13.13 or newer. `.python-version` selects Python 3.13; `requires-python`
 limits the project to that minor version. The repository is package-free via
 `tool.uv.package = false` until a real source package is added.
 
@@ -171,7 +171,7 @@ Markers:
 
 GitHub Actions installs Python from `.python-version`, syncs the locked environment,
 and runs the same pre-commit gate. The workflow pins its actions to commit SHAs, pins
-uv to 0.8.22, caches dependencies, uses read-only repository permissions, cancels stale
+uv to 0.13.13, caches dependencies, uses read-only repository permissions, cancels stale
 runs on the same ref, and has a ten-minute timeout.
 
 Dependabot is configured for weekly grouped updates to the uv dependencies and GitHub

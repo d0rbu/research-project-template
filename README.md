@@ -16,9 +16,9 @@ uv run --locked pre-commit install
 uv run --locked just check
 ```
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first if needed;
-it can install the Python version in `.python-version`. `just` is included in the
-development dependencies, so a separate installation is optional.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.13 or newer.
+It can install the Python version in `.python-version`. The development dependencies
+include `just`, so a standalone installation is optional.
 
 ## Starting a project from this template
 
