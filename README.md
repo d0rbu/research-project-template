@@ -20,6 +20,17 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first if n
 it can install the Python version in `.python-version`. `just` is included in the
 development dependencies, so a separate installation is optional.
 
+## Starting a project from this template
+
+1. On GitHub, choose **Use this template** to create the new repository, then clone it.
+2. Update the project name and description in `pyproject.toml`, the title and clone
+   commands in `README.md`, and the names in `AGENTS.md` and `CLAUDE.md`.
+3. Run `uv lock` to record the new project metadata, then run `uv sync --locked`
+   and `uv run --locked just check`. Commit the regenerated lockfile with the edits.
+4. Push the setup changes and confirm the GitHub Actions `checks` job passes on the
+   default branch. Apply and verify the [default-branch ruleset](docs/reference/configuration.md#required-pull-requests-and-ci)
+   in the new repository's GitHub settings.
+
 ## What this includes
 
 | Area | Tooling |

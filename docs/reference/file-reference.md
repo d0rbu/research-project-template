@@ -23,7 +23,7 @@
 | File | Purpose |
 |---|---|
 | `tests/test_correctness_tools.py` | Phantom types, validated parsing, stable normalization, runtime array contracts, and property/regression tests |
-| `tests/test_markdown_links.py` | File/link semantics and Git-discovery regression tests for the Markdown checker |
+| `tests/test_markdown_links.py` | Link resolution, invalid paths, and Git file discovery tests for the Markdown checker |
 
 ## Maintenance Commands
 
