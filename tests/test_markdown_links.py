@@ -9,7 +9,11 @@ from scripts.check_markdown_links import check_document, main, markdown_files
 
 
 @pytest.fixture
-def docs_repo(tmp_path: Path) -> Path:
+def docs_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    # A commit hook in a linked worktree exports paths for its own repository and index.
+    repo_variables = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True)
+    for variable in repo_variables.splitlines():
+        monkeypatch.delenv(variable, raising=False)
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     (tmp_path / "docs").mkdir()
     (tmp_path / "README.md").write_text("# Project\n", encoding="utf-8")
@@ -61,6 +65,16 @@ def test_nested_image_links_are_checked(docs_repo: Path) -> None:
     document.write_text("[![image](missing.png)](README.md)\n", encoding="utf-8")
 
     assert check_document(document, docs_repo) == ["README.md: missing local target: 'missing.png'"]
+
+
+def test_invalid_local_path_does_not_stop_link_checks(docs_repo: Path) -> None:
+    document = docs_repo / "README.md"
+    document.write_text("[invalid](docs/%00.md) [missing](other.md)\n", encoding="utf-8")
+
+    assert check_document(document, docs_repo) == [
+        "README.md: cannot resolve local target: 'docs/%00.md'",
+        "README.md: missing local target: 'other.md'",
+    ]
 
 
 @pytest.mark.parametrize(

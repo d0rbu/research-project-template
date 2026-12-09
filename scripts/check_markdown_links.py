@@ -52,8 +52,12 @@ def check_document(document: Path, root: Path) -> list[str]:
             continue
         path = unquote(url.path)
         # GitHub resolves a leading slash relative to the repository root.
-        resolved = root / path.lstrip("/") if path.startswith("/") else document.parent / path
-        resolved = resolved.resolve()
+        local_path = root / path.lstrip("/") if path.startswith("/") else document.parent / path
+        try:
+            resolved = local_path.resolve()
+        except (OSError, ValueError):
+            errors.append(f"{label}: cannot resolve local target: {target!r}")
+            continue
         if not resolved.is_relative_to(root.resolve()):
             errors.append(f"{label}: local target leaves the repository: {target!r}")
         elif not resolved.exists():
